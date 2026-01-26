@@ -72,6 +72,36 @@ For faster ESM-2 embedding generation, install PyTorch with CUDA:
 pip install torch --index-url https://download.pytorch.org/whl/cu118
 ```
 
+## Reproducibility
+
+### Tested Environment
+
+The results reported in this repository were obtained using the following environment:
+
+| Component | Specification |
+|-----------|---------------|
+| Platform | Google Colab |
+| GPU | NVIDIA Tesla T4 (16GB VRAM) |
+| CUDA | 11.8 |
+| Python | 3.10 |
+| PyTorch | 2.0+ |
+
+### Important Note on GPU Reproducibility
+
+**Results may vary slightly across different GPU architectures** (e.g., T4 vs A100 vs V100) due to:
+
+- Non-deterministic cuDNN algorithms optimized for performance
+- Different Tensor Core implementations across GPU generations
+- Floating-point accumulation differences in matrix operations
+
+This is expected behavior in deep learning frameworks and does not indicate a flaw in the code. The code includes all standard reproducibility measures:
+
+- Fixed random seeds (`random_state=42`) for all models and data splits
+- Seeded Optuna TPE sampler
+- NumPy random seed initialization
+
+**To ensure exact reproducibility**, run the code on the same GPU architecture (T4).
+
 ## Usage
 
 ### Running the Notebook
